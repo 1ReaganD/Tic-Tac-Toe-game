@@ -94,7 +94,7 @@ const GameController = (function () {
     }
   }
 
-  getcurrentPlayer = () => currentPlayer;
+  getcurrentPlayer = () => {return currentPlayer.name};
   getBoard = () => board;
 
   //Start game
@@ -130,7 +130,16 @@ cells.forEach(
         div.appendChild(span);
         const h2 = document.createElement("h2");
         h2.classList.add("h2Dynamic");
-        h2.textContent = result;
+        if(result === "win and the game is over"){
+          console.log(getcurrentPlayer());
+          if(getcurrentPlayer() === "player1"){
+            h2.textContent = `win and the game is over ${p1.value}`;
+          }else{
+             h2.textContent = `win and the game is over ${p2.value}`;
+          }
+        }else{
+          h2.textContent = result;
+        }
         div.appendChild(h2);
         modal.appendChild(div);
         modal.style.display = "block";
